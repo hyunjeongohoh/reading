@@ -2,14 +2,44 @@
 
 고1 영어 독해 수업용 React + Vite 앱입니다. 학습 코드와 점수는 브라우저 메모리에만 존재합니다. 새로고침하면 사라집니다. 제출이나 교사 대시보드는 없습니다.
 
-## 수업 준비
+## 처음 배포하기
 
-Node.js 24와 pnpm 11 환경에서 처음 한 번 `pnpm install`을 실행합니다. 개발 중에는 `pnpm dev`로 확인합니다.
+GitHub는 수업 자료와 코드를 보관하고, Netlify는 그 자료로 학생이 접속할 웹사이트를 만듭니다. 아래 방법은 PC에 개발 프로그램을 설치할 필요가 없습니다.
+
+1. [GitHub 저장소](https://github.com/hyunjeongohoh/reading)에 로그인합니다. 왼쪽 위 브랜치가 **main**인지, 파일 목록에 `package.json`, `package-lock.json`, `netlify.toml`, `passages.json`이 있는지 확인합니다. 이미 있는 저장소를 그대로 사용합니다.
+2. [Netlify](https://app.netlify.com/)에 가입하거나 로그인합니다. 팀의 **Projects → Add new project → Import an existing project**를 선택합니다.
+3. **GitHub**를 선택합니다. 접근 권한을 요청하면 **Only select repositories**에서 **hyunjeongohoh/reading**만 허용합니다. 저장소 목록에서 **reading**을 클릭합니다. 목록에 없다면 GitHub 계정과 Netlify의 저장소 접근 권한을 확인합니다.
+4. 프로젝트 이름을 정하고 아래 설정을 확인합니다. 저장소의 `netlify.toml`에 빌드 명령과 출력 폴더가 지정되어 있습니다.
+
+| 설정 | 값 |
+| --- | --- |
+| Branch to deploy | `main` |
+| Base directory | 비워 두기 (저장소 최상위) |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Node.js | 설정 파일에서 24 지정 |
+| API 키와 추가 환경 변수 | 입력할 값 없음 |
+
+5. **Deploy** 버튼을 누르고 **Deploys**에서 최신 배포가 **Published** 상태가 될 때까지 기다립니다. 실패하면 해당 배포의 로그에서 첫 오류와 위 설정을 확인합니다.
+6. 프로젝트의 **Production URL**을 열고 임의 코드로 한 문항을 풀어 봅니다. 학생에게는 이 주소를 공유합니다. 프로젝트 관리 화면이나 GitHub 편집 주소는 교사용입니다.
+
+공식 안내는 [Netlify 프로젝트 가져오기](https://docs.netlify.com/manage/projects/add-new-project/)와 [Vite 설정](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/)에서 확인할 수 있습니다.
+
+## 지문을 고치고 같은 주소로 재배포하기
+
+1. GitHub의 [passages.json](https://github.com/hyunjeongohoh/reading/blob/main/passages.json)을 열고 연필 모양 **Edit this file**을 누릅니다. 아래 자료 작성 규칙에 맞게 수정합니다.
+2. **Commit changes**를 누르고 변경 설명을 적습니다. 예를 들어 `1학년 3월 수업 지문 교체`라고 입력합니다. main에 직접 저장할 수 있다면 해당 옵션을 선택하고 확정합니다. 보호된 브랜치라면 새 브랜치에 저장한 뒤 Pull Request를 열고 관리자가 main에 병합해야 합니다. [GitHub 파일 편집 안내](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files)
+3. GitHub와 연결된 Netlify에서 자동 배포가 켜져 있으면 main 변경으로 다시 빌드됩니다. **Deploys**에서 방금 적은 변경 설명과 배포 성공 여부를 확인합니다. 새 배포가 없다면 연결된 저장소와 배포 브랜치를 확인합니다.
+4. 기존 수업 주소를 새 창에서 열고 지문 제목, 문항 수, 정답을 확인합니다. JSON 문법 오류가 있어도 빌드 자체는 성공할 수 있습니다. 자료 경고가 보이면 아래 규칙에 맞게 수정해 다시 저장합니다. 새로고침하면 학생의 진행 기록이 사라지므로 수업 전에 수정하세요.
+
+## PC에서 빌드하거나 오프라인으로 사용하기
+
+[Node.js 24](https://nodejs.org/)와 함께 설치되는 npm을 사용합니다. [GitHub 저장소](https://github.com/hyunjeongohoh/reading)의 **Code → Download ZIP**으로 내려받아 압축을 풀고 `package.json`이 있는 폴더에서 터미널을 엽니다. 처음에는 `npm ci`로 패키지를 설치합니다. 개발 화면은 `npm run dev`로 실행합니다.
 
 수업 자료를 수정한 뒤 다음 명령을 순서대로 실행합니다.
 
 ```sh
-pnpm build
+npm run build
 node offline.mjs
 ```
 
@@ -44,4 +74,22 @@ node offline.mjs
 
 ## 검증
 
-`pnpm test`로 채점 로직을 검사합니다. 오프라인 파일 생성 후 Chrome이 설치된 환경에서 `node mobile.mjs`로 기본 예시 지문의 375px 화면을 검사합니다. 이 테스트는 두 번째 예시 지문이 미검토 상태인 기본 자료를 사용합니다.
+배포 준비 시 기본 자료로 진행한 검사 결과입니다.
+
+| 항목 | 결과 |
+| --- | --- |
+| Windows, Node 24, npm 11에서 새 폴더에 npm ci 후 npm run build | 통과, dist 생성 |
+| npm test | 채점 및 오류 처리 3개 통과 |
+| Chrome 375px에서 정적 배포본과 오프라인 파일 | 지문 선택, 오답 재도전, 점수 구분, 초기화, 가로 넘침 검사 통과 |
+| 배포본에 netlify.toml의 콘텐츠 보안 정책을 모의 적용 | 테스트 중 허용된 정적 파일 외 요청 없음. 결과 화면에서 쿠키, 로컬·세션 저장소, IndexedDB 비어 있음 |
+| 앱 소스 점검 | API 키, 학습 정보 저장·전송 코드, 별도 서버 의존성 발견되지 않음 |
+| Netlify 실제 빌드, 운영 주소 접속, 운영 헤더, 자동 재배포 | 미확인 |
+| 실제 스마트폰 및 다른 브라우저, 호스팅 업체 로그 설정 | 미확인 |
+
+`npm test`로 채점 로직을 검사합니다. Chrome이 설치된 환경에서 빌드 후 `node mobile.mjs --dist`로 배포 파일을, 오프라인 파일 생성 후 `node mobile.mjs`로 단일 파일을 검사합니다. 이 테스트는 두 번째 예시 지문이 미검토 상태인 기본 자료를 사용합니다.
+
+## 개인정보와 공개 범위
+
+앱은 React와 Vite로 만든 정적 파일만 사용합니다. Node.js는 빌드 도구입니다. 별도 앱 서버, DB, 로그인, AI 서비스 키가 필요하지 않습니다. 학생에게 실명, 학번, 연락처 대신 임의 코드를 사용하도록 안내하세요. 학습 코드를 주소에 넣지 마세요.
+
+지문과 정답, 미검토 단서와 해설도 빌드 파일에 포함됩니다. 검토 표시는 수업 화면에서만 노출을 제어합니다. 공개 가능한 자료만 입력하세요. 사이트 접속 시 파일을 받기 위한 요청은 호스팅 업체에 전달됩니다. 호스팅 업체의 접속 로그는 앱의 학습 기록과 별개입니다.
