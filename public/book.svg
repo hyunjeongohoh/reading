@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460">
+<defs>
+<linearGradient id="page" x2="1" y2=".3"><stop stop-color="#fff"/><stop offset=".8" stop-color="#d9ffe4"/><stop offset="1" stop-color="#84cf9e"/></linearGradient>
+<linearGradient id="tile" x2=".7" y2="1"><stop stop-color="#80ffac"/><stop offset="1" stop-color="#1ed760"/></linearGradient>
+<g id="half" stroke-linejoin="round">
+<path d="M230 370Q175 343 63 342L89 231Q180 221 230 260Z" fill="#068042" stroke="#068042" stroke-width="14"/>
+<path d="M230 363Q165 332 62 333L89 226Q180 216 230 255Z" fill="#1ed760" stroke="#1ed760" stroke-width="12"/>
+<path d="M230 355Q169 319 77 322L100 220Q180 209 230 252Z" fill="#92d6ac"/>
+<path d="M230 349Q165 308 83 315L110 207Q187 198 230 252Z" fill="#b6f4c8"/>
+<path d="M230 346Q170 294 93 306L121 194Q187 185 230 252Z" fill="url(#page)"/>
+<path d="M132 227Q168 224 206 252M127 247Q167 244 204 271M122 267Q157 265 186 280" stroke="#78b991" stroke-width="6" fill="none" stroke-linecap="round"/>
+</g>
+<path id="star" d="M0 -19Q2 -2 16 0Q2 2 0 19Q-2 2 -16 0Q-2 -2 0 -19" fill="#79ffa2"/>
+</defs>
+<circle cx="230" cy="235" r="177" fill="#1ed760" opacity=".045"/>
+<ellipse cx="230" cy="377" rx="150" ry="12" opacity=".23"/>
+<path d="M98 216C-4 150 134 84 217 137S409 230 399 145Q395 115 355 117" stroke="#61df89" stroke-width="2" stroke-dasharray="5 7" fill="none"/>
+<use href="#half"/><use href="#half" transform="translate(460) scale(-1 1)"/>
+<path d="M263 324L276 374L290 357L311 363L296 306Z" fill="#16b653"/>
+<g font-family="Arial,Malgun Gothic,sans-serif" font-weight="bold" text-anchor="middle">
+<g transform="translate(155 118) rotate(-13)">
+<rect x="-51" y="-45" width="102" height="100" rx="23" fill="#099644"/>
+<rect x="-51" y="-51" width="102" height="100" rx="23" fill="url(#tile)"/>
+<text y="17" font-size="53" fill="#103520">Aa</text></g>
+<g transform="translate(304 144) rotate(12)">
+<rect x="-46" y="-40" width="92" height="90" rx="21" fill="#88b99b"/>
+<rect x="-46" y="-46" width="92" height="90" rx="21" fill="#effff3"/>
+<text y="17" font-size="49" fill="#125935">한</text></g></g>
+<use href="#star" x="254" y="64"/><use href="#star" x="393" y="230"/><use href="#star" transform="translate(64 105) scale(.65)"/>
+<use href="#star" transform="translate(218 190) scale(.55)"/>
+</svg>
