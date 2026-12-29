@@ -61,3 +61,24 @@ form{padding:24px}label{margin-top:16px}footer{font-size:12px;margin:16px 10px}
 article{padding:16px}
 article div{font-size:16px}
 }
+
+select{width:100%;min-width:0;background:#1f1f1f;color:white;border:1px solid #474747;border-radius:12px;font:inherit;padding:14px}
+select+label{margin-top:18px}
+.primary:disabled{opacity:.55;cursor:default}
+.used{opacity:1;background:#14251c}
+.choice em{display:flex;align-items:center;gap:4px;color:var(--g);font-size:13px;font-style:normal;font-weight:bold}
+.actions{display:flex;gap:10px;margin:18px 0 32px;flex-wrap:wrap}
+.result small{margin-bottom:16px}
+.panel,form,.cols section,.choice span,.row>*{min-width:0}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row{flex-wrap:wrap}
+[lang=en]{word-break:normal}
+@media(max-width:420px){
+ .bar{padding:12px}
+ form{padding:18px}
+ .home{display:block}
+ .art img{height:145px}
+ .choice{padding:8px}
+ .choice b{width:32px}
+ .veil article{padding:18px}
+}

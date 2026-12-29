@@ -1,20 +1,31 @@
-export const items = [
-  ["Our school turned an empty parking lot into a small garden.", "우리 학교는 빈 주차장을 작은 정원으로 바꾸었다.", "turn A into B는 A를 B로 바꾼다는 뜻이에요.", "바뀌기 전의 공간은 an empty parking lot이고, 바뀐 뒤의 공간은 a small garden이에요."],
-  ["At first, few students noticed the plants growing there.", "처음에는 그곳에서 자라는 식물에 주목한 학생이 거의 없었다.", "few는 수가 거의 없다는 뜻이에요.", "growing there는 바로 앞의 the plants를 꾸며요. 식물이 적었던 게 아니라 관심을 보인 학생이 적었어요."],
-  ["That changed when a teacher placed two benches under a tree.", "한 선생님이 나무 아래에 벤치 두 개를 놓자 상황이 달라졌다.", "when 뒤에 변화가 일어난 계기가 나와요.", "That은 학생들이 식물에 별 관심이 없었던 상황을 가리켜요. placed는 ‘놓았다’라는 뜻이에요."],
-  ["Students who came to rest began to talk about the flowers.", "쉬러 온 학생들은 꽃에 대해 이야기하기 시작했다.", "who came to rest가 어떤 학생들인지 설명해요.", "주어는 Students이고 중심 동사는 began이에요. to rest는 온 목적을, to talk는 시작한 행동을 나타내요."],
-  ["Sometimes, a place to sit is all we need to see what is around us.", "때로는 주변에 무엇이 있는지 보려면 앉을 곳만 있으면 된다.", "all we need는 ‘우리에게 필요한 전부’라는 뜻이에요.", "a place to sit이 주어예요. 앉아서 쉬는 것만으로도 주변을 발견할 수 있다는 의미예요."]
-]
-export function start(){
-  const order = items.map((_,i)=>i)
+const filled = value => typeof value === 'string' && value.trim().length > 0
+export function readLessons(raw){
+  let data
+  try { data=JSON.parse(raw) } catch { return {lessons:[],error:'지문 파일의 JSON 형식을 확인해 주세요.'} }
+  if(!Array.isArray(data)||!data.length) return {lessons:[],error:'등록된 지문이 없습니다.'}
+  const lessons=data.filter(p=>{
+    if(!p || ![p.id,p.title,p.text].every(filled) || data.filter(x=>x?.id===p.id).length!==1) return false
+    const qs=p.questions
+    return Array.isArray(qs) && qs.length>=2 &&
+      qs.every(q=>q && [q.id,q.english,q.korean,q.hint,q.explanation].every(filled) && p.text.includes(q.english)) &&
+      ['id','english','korean'].every(k=>new Set(qs.map(q=>q[k].trim())).size===qs.length)
+  })
+  return {lessons,error:lessons.length<data.length?'누락되거나 중복된 자료가 있는 지문을 제외했어요. 선생님께 알려 주세요.':''}
+}
+export function score(s){
+  return Math.round(100*(s.ids.length-s.missed.length)/s.ids.length)
+}
+export function start(ids,total=ids.length){
+  const order = [...ids]
+  if(ids.length===1 && total>1) order.push((ids[0]+1)%total)
   for(let i=order.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1))
     ;[order[i],order[j]]=[order[j],order[i]]
   }
-  return {order, done:[], missed:[], en:null, ko:null, feedback:null}
+  return {ids, order, revealed:[], done:[], missed:[], en:null, ko:null, feedback:null}
 }
 export function select(s, side, id){
-  if(s.done.includes(id)||s.feedback) return s
+  if(!(side==='en'?s.ids:s.order).includes(id)||s.done.includes(id)||s.feedback) return s
   const next={...s,[side]:id}
   const {en,ko}=next
   if(en===null||ko===null) return next
@@ -22,6 +33,7 @@ export function select(s, side, id){
   const reveal=!correct && s.missed.includes(en)
   if(correct||reveal) next.done=[...s.done,en]
   else next.missed=[...s.missed,en]
+  if(reveal) next.revealed=[...s.revealed,en]
   return {...next,feedback:correct?'correct':reveal?'answer':'hint'}
 }
 export function resume(s){

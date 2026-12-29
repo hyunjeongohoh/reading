@@ -1,0 +1,96 @@
+[
+  {
+    "id": "garden",
+    "title": "A Place to Sit",
+    "text": "Our school turned an empty parking lot into a small garden. At first, few students noticed the plants growing there. That changed when a teacher placed two benches under a tree. Students who came to rest began to talk about the flowers. Sometimes, a place to sit is all we need to see what is around us.",
+    "questions": [
+      {
+        "id": "garden-1",
+        "english": "Our school turned an empty parking lot into a small garden.",
+        "korean": "우리 학교는 빈 주차장을 작은 정원으로 바꾸었다.",
+        "hint": "turn A into B는 A를 B로 바꾼다는 뜻이에요.",
+        "explanation": "바뀌기 전의 공간은 an empty parking lot이고, 바뀐 뒤의 공간은 a small garden이에요.",
+        "reviewed": false
+      },
+      {
+        "id": "garden-2",
+        "english": "At first, few students noticed the plants growing there.",
+        "korean": "처음에는 그곳에서 자라는 식물에 주목한 학생이 거의 없었다.",
+        "hint": "few는 수가 거의 없다는 뜻이에요.",
+        "explanation": "growing there는 바로 앞의 the plants를 꾸며요. 식물이 적었던 게 아니라 관심을 보인 학생이 적었어요.",
+        "reviewed": false
+      },
+      {
+        "id": "garden-3",
+        "english": "That changed when a teacher placed two benches under a tree.",
+        "korean": "한 선생님이 나무 아래에 벤치 두 개를 놓자 상황이 달라졌다.",
+        "hint": "when 뒤에 변화가 일어난 계기가 나와요.",
+        "explanation": "That은 학생들이 식물에 별 관심이 없었던 상황을 가리켜요. placed는 ‘놓았다’라는 뜻이에요.",
+        "reviewed": false
+      },
+      {
+        "id": "garden-4",
+        "english": "Students who came to rest began to talk about the flowers.",
+        "korean": "쉬러 온 학생들은 꽃에 대해 이야기하기 시작했다.",
+        "hint": "who came to rest가 어떤 학생들인지 설명해요.",
+        "explanation": "주어는 Students이고 중심 동사는 began이에요. to rest는 온 목적을, to talk는 시작한 행동을 나타내요.",
+        "reviewed": false
+      },
+      {
+        "id": "garden-5",
+        "english": "Sometimes, a place to sit is all we need to see what is around us.",
+        "korean": "때로는 주변에 무엇이 있는지 보려면 앉을 곳만 있으면 된다.",
+        "hint": "all we need는 ‘우리에게 필요한 전부’라는 뜻이에요.",
+        "explanation": "a place to sit이 주어예요. 앉아서 쉬는 것만으로도 주변을 발견할 수 있다는 의미예요.",
+        "reviewed": false
+      }
+    ]
+  },
+  {
+    "id": "maps",
+    "title": "A Map of Sounds",
+    "text": "Our class drew a map of the neighborhood without using street names. Instead, we marked the sounds we heard on our way to school. Some students noticed birds singing near the busy market. Others recorded the steady rhythm of a bicycle shop’s air pump. Only then did we realize how much we had missed by looking alone.",
+    "questions": [
+      {
+        "id": "maps-1",
+        "english": "Our class drew a map of the neighborhood without using street names.",
+        "korean": "우리 반은 거리 이름을 쓰지 않고 동네 지도를 그렸다.",
+        "hint": "without 뒤에 동사에 -ing를 붙인 형태가 와요.",
+        "explanation": "without using은 ‘사용하지 않고’라는 뜻으로 지도를 그린 방식을 설명해요.",
+        "reviewed": false
+      },
+      {
+        "id": "maps-2",
+        "english": "Instead, we marked the sounds we heard on our way to school.",
+        "korean": "대신 우리는 등굣길에 들은 소리를 표시했다.",
+        "hint": "we heard가 앞의 sounds를 꾸며요.",
+        "explanation": "표시한 대상은 소리예요. on our way to school은 등굣길을 뜻해요.",
+        "reviewed": false
+      },
+      {
+        "id": "maps-3",
+        "english": "Some students noticed birds singing near the busy market.",
+        "korean": "몇몇 학생은 붐비는 시장 근처에서 새들이 노래하는 것을 알아차렸다.",
+        "hint": "notice 뒤에서 누가 어떤 행동을 하는지 찾아보세요.",
+        "explanation": "singing의 주체는 birds예요. near the busy market은 소리가 들린 장소를 알려 줘요.",
+        "reviewed": false
+      },
+      {
+        "id": "maps-4",
+        "english": "Others recorded the steady rhythm of a bicycle shop’s air pump.",
+        "korean": "다른 학생들은 자전거 가게 공기 주입기의 규칙적인 리듬을 녹음했다.",
+        "hint": "Others가 앞 문장의 Some students와 짝을 이뤄요.",
+        "explanation": "Others는 다른 학생들을 가리키며 steady는 리듬이 일정하다는 뜻이에요.",
+        "reviewed": false
+      },
+      {
+        "id": "maps-5",
+        "english": "Only then did we realize how much we had missed by looking alone.",
+        "korean": "그제야 우리는 눈으로만 보느라 얼마나 많은 것을 놓쳤는지 깨달았다.",
+        "hint": "Only then이 맨 앞에 와서 did가 주어보다 앞에 있어요.",
+        "explanation": "did we realize는 의문문이 아닌 도치 구문이에요. by looking alone은 눈으로만 보았다는 뜻이에요.",
+        "reviewed": false
+      }
+    ]
+  }
+]
